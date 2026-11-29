@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollback Rehearsal</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./panel.css">
+  <script defer src="./panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity"><img src="./icon.svg" alt="" width="30" height="30"><strong>Rollback Rehearsal</strong></div>
+      <span id="issue" class="mono"></span>
+    </header>
+    <p id="message" role="status" aria-live="polite">Loading the issue’s sample data…</p>
+    <button id="retry" hidden>Reload round</button>
+    <div id="workspace" hidden>
+      <section class="brief">
+        <div class="meta"><span class="sample">Sample scenario</span><span>Release acceptance criterion</span></div>
+        <h1 id="criterion"></h1>
+        <p>Place a paid order in v2, then switch the warehouse reader and trace the order by ID.</p>
+      </section>
+      <div class="controls">
+        <section>
+          <h2>Place test orders</h2>
+          <form id="place-form">
+            <label for="quantity">Quantity</label>
+            <div class="fields"><input id="quantity" type="number" min="1" max="47" value="1" required><button type="submit">Place in v2</button></div>
+          </form>
+        </section>
+        <section>
+          <h2>Test a rollback</h2>
+          <form id="run-form">
+            <label for="target">Rollback reader</label>
+            <div class="fields"><select id="target"><option value="v1">Original v1</option><option value="compatible">Compatible v1</option></select><button type="submit" class="primary">Rehearse rollback</button></div>
+          </form>
+        </section>
+      </div>
+      <p class="receipt" id="receipt" hidden></p>
+      <section class="result" aria-live="polite">
+        <div class="section-head"><h2 id="result-title"></h2><span id="verdict"></span></div>
+        <div class="metrics">
+          <div><strong id="expected"></strong><span>Paid orders</span></div>
+          <div><strong id="found"></strong><span>Found in queue</span></div>
+          <div><strong id="missing"></strong><span>Missing</span></div>
+        </div>
+        <p id="missing-ids" hidden></p>
+        <details id="details"><summary>Run details</summary><div id="report-details"></div></details>
+      </section>
+      <section class="evidence">
+        <div class="section-head"><h2>Order evidence</h2><button id="reset" class="quiet">New round</button></div>
+        <div class="tools"><div class="switch" role="group" aria-label="Order list">
+          <button id="stored" aria-pressed="true">Stored orders</button>
+          <button id="queue" aria-pressed="false">Warehouse queue</button>
+        </div><label class="search"><span class="sr-only">Find order ID</span><input id="search" type="search" placeholder="Find order ID"></label></div>
+        <div class="scroll"><table><caption class="sr-only">Order evidence for the current fixture and executed readers</caption><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+        <p id="empty" hidden>No orders match this view.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

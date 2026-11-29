@@ -1,0 +1,30 @@
+modules:
+  jira:issuePanel:
+    - key: rollback-rehearsal-panel
+      title: Rollback Rehearsal
+      icon: resource:panel;icon.svg
+      resource: panel
+      resolver:
+        function: resolver
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: panel
+    path: static/panel/dist
+permissions:
+  scopes:
+    - storage:app
+app:
+  # Source template only. Forge register replaces this placeholder with your app ID.
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  runtime:
+    name: nodejs24.x
+  storage:
+    entities:
+      - name: rehearsal-round
+        attributes:
+          revision:
+            type: integer
+          workspace:
+            type: any
