@@ -16,8 +16,7 @@ permissions:
   scopes:
     - storage:app
 app:
-  # Source template only. Forge register replaces this placeholder with your app ID.
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/b13c276f-5a36-41f1-899e-4e4de0fc0b05
   runtime:
     name: nodejs24.x
   storage:

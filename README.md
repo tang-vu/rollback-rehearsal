@@ -65,7 +65,7 @@ The independent [invoice example](examples/invoices/README.md) uses the same run
 
 ## Install a development copy on Jira Cloud
 
-Site administrators judging the shared build can use the installation link once issued. The [judge walkthrough](docs/judges.md) includes the fresh-issue test and submission status.
+Jira Cloud site administrators can install the shared production app from the [judge walkthrough](docs/judges.md#access). The steps below let developers register an independent copy.
 
 For a development copy, use a Jira Cloud test site where you can install apps and a Forge developer account. For the current Forge CLI, install Node.js 24.22.1 or a newer supported 24.x release. From the repository root, run the following. [Forge setup](https://developer.atlassian.com/platform/forge/getting-started/)
 
@@ -80,7 +80,7 @@ forge deploy --environment development
 forge install --site YOUR-SITE.atlassian.net --product jira --environment development
 ```
 
-Replace `YOUR-SITE.atlassian.net` with the test site's hostname. Enter your Atlassian credentials at the local CLI prompt. During first registration choose a developer space you control and review the terms. Register once for your own copy. The command replaces the example app ID in `manifest.yml` with the ID of your registered app. On subsequent deployments reuse that ID. On Windows, the `forge.cmd` launcher also works in PowerShell.
+Replace `YOUR-SITE.atlassian.net` with the test site's hostname. Enter your Atlassian credentials at the local CLI prompt. For an independent copy, register once in a Developer Space you control and review the terms. Registration writes your new app ID to `manifest.yml`. Maintainers deploying an already registered copy should skip `forge register` and reuse its app ID. On Windows, the `forge.cmd` launcher also works in PowerShell.
 
 If you need a test site, use `forge install --demo-site --product jira --environment development` for the install step. The CLI can offer to provision a Forge demo site. [Demo development sites](https://developer.atlassian.com/platform/forge/getting-started/#build-your-first-forge-app)
 
@@ -90,10 +90,10 @@ The app uses one `jira:issuePanel`, a Forge-hosted Custom UI, a resolver and the
 
 | Item | Status |
 | --- | --- |
-| CLI and automated tests | Verified locally with Node.js 24.21.0. Both scenarios, changed IDs and counts, repeatability, same-fixture repair, issue isolation and concurrent updates passed. |
-| Browser | Verified locally in Edge. Placement, ID search, both list views, both rollback versions, details, refresh, reset and narrow-screen layout passed. |
-| Forge | The local manifest validator passed. The packaged UI and resolver produced 5/5 → 3/5 → 5/5 with the Forge SDK and a simulated bridge and storage transport. Authenticated CLI lint, deployment, installation and the fresh-issue test on Jira Cloud await Atlassian access. |
-| Judge installation link | Pending production deployment and external sharing in the developer console. |
+| CLI and automated tests | On December 1, 2026, all 11 tests passed on Node.js 24.23.0. The orders CLI reproduced 5/5 → 3/5 → 5/5. The invoice CLI reproduced 3/3 → 1/3 → 3/3. |
+| Browser | The local preview passed in Edge and was checked again in Chromium on December 1. Placement, ID search, both list views, both rollback versions, details, refresh, reset and narrow-screen layout passed. |
+| Forge | Version 2.0.0 passed authenticated lint and deployed to development and production. On December 1, 2026, the development panel on Jira Cloud issue `PLAT-33510` returned 5/5 → 3/5 → 5/5. Original v1 missed both IDs from the v2 receipt. Compatible v1 recovered them and the saved result survived a reload. |
+| Judge installation link | Production sharing is enabled for Jira. The [installation link](docs/judges.md#access) opened the correct app, showed its storage permission and listed the demo site in the installer. That site already had the development app. |
 | Public YouTube URL | Pending footage from the installed Jira app and publication. The [English recording script](docs/video-script.md) targets 3 minutes 40 seconds. |
 
-The [judge guide](docs/judges.md) includes instructions for generating the production installation link. The submission needs the installation URL and a publicly visible YouTube demonstration under five minutes. [Codegeist rules](https://codegeist2026.devpost.com/rules)
+The judge guide includes the installation link and English testing instructions. [Judge guide](docs/judges.md) · [Codegeist rules](https://codegeist2026.devpost.com/rules)

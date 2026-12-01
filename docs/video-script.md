@@ -16,3 +16,11 @@
 ```sh
 node scripts/rehearse.js invoices --old 1 --ids FY26-ALPHA,FY26-913
 ```
+
+## YouTube title and description
+
+**Title** · Rollback Rehearsal for Jira | Where did the paid orders go?
+
+**Description** · Follow one paid order through three versions of a warehouse queue on a Jira issue. The original rollback loses two orders from dispatch. Compare their IDs with the payment ledger, then watch the compatible rollback recover both on the same data. Built on Atlassian Forge for Codegeist 2026, Apps for Software Teams.
+
+[Source code and instructions](https://github.com/tang-vu/rollback-rehearsal)

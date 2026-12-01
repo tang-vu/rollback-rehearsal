@@ -7,10 +7,10 @@
 | Resource | Availability |
 | --- | --- |
 | [Public source and local demo](https://github.com/tang-vu/rollback-rehearsal) | Runnable with Node.js. The local CLI and browser demo have been exercised. |
-| Forge installation URL | Pending production deployment and external sharing. |
+| [Install Rollback Rehearsal for Jira](https://developer.atlassian.com/console/install/b13c276f-5a36-41f1-899e-4e4de0fc0b05?signature=AYABeHXcilE2Oc8ph9tW0yLtgboAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBrozxAvm43n57oHJpaV5QCwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAvZJkHZUJXbsrNrYgIBEIA7Ibtg6qxyTPBcYv5aJLV2mBNbOAUyat8mCOvYKiEi%2B07afnOGFInoOmoH4VULfaAbTELl3JyUAks7trkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE1chviFR3ER1SkZVOlyuVkAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMz%2FFuyGTw3HseOR%2FFAgEQgDuAbBGBw%2FABz6J8dXlK9MJ2nVYPRlCgqqS2J5E9zdj%2FFpS%2BBxXoRhwS9nT9yx1Ns6hQF8%2F%2BD15jBFvHRwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbmy4vFrQO7neTVsanD0wewAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxXWzXScGV0awOoumMCARCAOzOrL3dEhiu6hUR9krDO9TR6RTG6Ai%2FXk7k2h%2BNEd%2F%2B11rCu9%2F4EeDsTu2SSo7AGaawa6ToI29brYn0eAgAAAAAMAAAQAAAAAAAAAAAAAAAAADk7gcJgD7pRX%2B5OE4VNIoj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLNx1YF24b%2BtTU2cB4naYmi5GInDOFeZXEN4FGtMv0P8J4u7gvmwXPjZo1kQdo0BXwlYg5HslmCcqOHTaLXqNI7rRc%3D&product=jira) | Shared production app, version 2.0.0. A Jira Cloud site administrator can install it. |
 | Public YouTube URL | Pending recording on Jira Cloud and publication. |
 
-Once the installation link is available, open it as a Jira site administrator, select your Jira Cloud test site, review the app access and choose **Install**. The hosted app supplies the test data. For an independent development installation, follow the [README](../README.md#install-a-development-copy-on-jira-cloud).
+Open the installation link as a Jira Cloud site administrator. Check that the page says **Rollback Rehearsal for Jira** and lists **App Storage scope**. Choose **Get app**, select your Jira Cloud test site and choose **Install**. If the installer says the app is already installed, open an issue on that site. The hosted app supplies the test data.
 
 ## Test on a fresh issue
 
@@ -23,11 +23,6 @@ Once the installation link is available, open it as a Jira site administrator, s
 
 For the second scenario, run `node scripts/rehearse.js invoices --old 1 --ids FY26-ALPHA,FY26-913` from the repository root. The legacy invoice index misses those two issued numbers. The [invoice guide](../examples/invoices/README.md) explains the field change, where the expected numbers come from and how to reproduce each lookup.
 
-## Maintainer handoff
+## A run on Jira Cloud
 
-After development installation, execute the fresh-issue walkthrough on Jira Cloud and record the app environment, deployed version, verification date and observed counts in the README. Capture the demonstration on that installed app.
-
-1. Build the UI and run `forge deploy --environment production` against the registered app.
-2. In the Atlassian developer console, open the app's **Distribution** settings. Edit the distribution controls, choose **Sharing** so judges outside the developer's organization can install it, complete the app details, select **Jira** and save. Copy the generated installation link. [Forge distribution guide](https://developer.atlassian.com/platform/forge/distribute-your-apps/#start-sharing-your-app)
-3. Verify the shared installation on a test site and open a fresh issue. Replace the pending installation entry with the verified URL.
-4. Record the [demo script](video-script.md), upload it to YouTube with **Public** visibility and verify playback while signed out. Add the URL to the access table and the Devpost submission together with the installation link and English testing instructions. [Codegeist rules](https://codegeist2026.devpost.com/rules)
+On December 1, 2026, the development installation of version 2.0.0 ran on issue `PLAT-33510`. The v2 receipt contained `ORD-6AE8D690-4` and `ORD-6AE8D690-5`. Current v2 found all five paid orders. Original v1 reported those two IDs as missing. Searching for the first ID returned an empty warehouse queue and a stored row marked `captured`. Compatible v1 returned that ID to the queue. Reloading the issue restored the same receipt, all five orders and the passing result. Your round generates its own IDs.
