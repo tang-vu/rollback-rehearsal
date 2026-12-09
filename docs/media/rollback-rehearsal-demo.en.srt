@@ -1,0 +1,220 @@
+1
+00:00:00,790 --> 00:00:04,700
+A customer pays for an order.
+The payment clears.
+
+2
+00:00:05,260 --> 00:00:08,650
+Tonight, the warehouse rolls back one release.
+
+3
+00:00:09,220 --> 00:00:12,540
+Will anyone still see that
+order in the dispatch queue?
+
+4
+00:00:13,430 --> 00:00:17,040
+Rollback Rehearsal puts that
+question on a Jira issue,
+
+5
+00:00:17,130 --> 00:00:21,020
+where a release reviewer can test
+it before approving the rollback.
+
+6
+00:00:21,810 --> 00:00:24,250
+Here is the promise we are testing:
+
+7
+00:00:24,710 --> 00:00:28,340
+every paid order must appear
+in the warehouse queue.
+
+8
+00:00:28,860 --> 00:00:31,250
+We start with three sample orders.
+
+9
+00:00:31,610 --> 00:00:35,770
+All three have settled payments.
+All three are visible.
+
+10
+00:00:36,710 --> 00:00:39,460
+Let's place two more orders with version two.
+
+11
+00:00:39,970 --> 00:00:42,850
+The receipt gives us two new order numbers.
+
+12
+00:00:43,400 --> 00:00:46,370
+Pick the first one.
+That's the order we'll follow.
+
+13
+00:00:47,080 --> 00:00:49,970
+Type that order number
+into the warehouse search.
+
+14
+00:00:51,700 --> 00:00:52,590
+There it is.
+
+15
+00:00:53,920 --> 00:00:57,050
+The warehouse can see all five paid orders.
+
+16
+00:00:57,900 --> 00:01:01,910
+Now choose Original v1
+and rehearse the rollback.
+
+17
+00:01:02,430 --> 00:01:03,680
+Watch the found count.
+
+18
+00:01:04,230 --> 00:01:06,520
+It drops from five to three.
+
+19
+00:01:07,170 --> 00:01:09,120
+Both IDs from our receipt are missing.
+
+20
+00:01:10,140 --> 00:01:14,860
+Our search is still there,
+but the queue is empty.
+
+21
+00:01:16,140 --> 00:01:19,480
+Switch to Stored orders with the same search.
+
+22
+00:01:21,250 --> 00:01:22,460
+There's our order.
+
+23
+00:01:22,930 --> 00:01:26,570
+Look at its stored status: captured.
+
+24
+00:01:27,410 --> 00:01:30,530
+Version one only recognizes paid.
+
+25
+00:01:30,960 --> 00:01:33,390
+Version two writes captured.
+
+26
+00:01:34,090 --> 00:01:37,330
+The payment ledger still
+counts both new orders,
+
+27
+00:01:37,500 --> 00:01:41,000
+so it tells us exactly
+what the old reader missed.
+
+28
+00:01:41,870 --> 00:01:45,300
+Choose the compatible reader.
+Run the test again.
+
+29
+00:01:45,900 --> 00:01:47,630
+Our order is back in the queue.
+
+30
+00:01:47,950 --> 00:01:50,090
+Five paid, five found.
+
+31
+00:01:50,570 --> 00:01:53,510
+This reader understands both status values.
+
+32
+00:01:54,370 --> 00:01:55,980
+Open the Run details.
+
+33
+00:01:56,370 --> 00:02:00,430
+Compare the settled payments with
+the orders returned by the warehouse.
+
+34
+00:02:00,960 --> 00:02:04,760
+Both lists contain the same
+five order numbers.
+
+35
+00:02:05,530 --> 00:02:09,810
+On Jira, a Forge resolver
+saves the round for this issue.
+
+36
+00:02:10,280 --> 00:02:12,190
+Another reviewer can reopen it
+
+37
+00:02:12,550 --> 00:02:16,210
+and inspect the same
+orders and the same result.
+
+38
+00:02:16,880 --> 00:02:20,120
+Try the control. Start a new round
+
+39
+00:02:20,300 --> 00:02:24,130
+and run the original reader
+before placing any new orders.
+
+40
+00:02:25,440 --> 00:02:26,590
+Three out of three.
+
+41
+00:02:27,150 --> 00:02:29,488
+The failure appears when the newer writer
+
+42
+00:02:29,500 --> 00:02:32,290
+has created data for the older reader.
+
+43
+00:02:33,150 --> 00:02:36,160
+A second example tests invoice lookup.
+
+44
+00:02:36,630 --> 00:02:39,070
+These two new invoice numbers are issued,
+
+45
+00:02:39,320 --> 00:02:42,010
+but the old index misses both.
+
+46
+00:02:42,460 --> 00:02:45,580
+The compatible lookup
+finds all three invoices,
+
+47
+00:02:45,810 --> 00:02:47,880
+using the same comparison engine.
+
+48
+00:02:48,640 --> 00:02:50,810
+Try it on a Jira test site.
+
+49
+00:02:51,130 --> 00:02:55,650
+Place an order, keep the receipt,
+and trace it through a rollback.
+
+50
+00:02:56,340 --> 00:02:59,710
+You can see exactly which orders
+would reach the warehouse.

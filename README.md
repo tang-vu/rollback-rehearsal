@@ -94,6 +94,6 @@ The app uses one `jira:issuePanel`, a Forge-hosted Custom UI, a resolver and the
 | Browser | The local preview passed in Edge and was checked again in Chromium on December 1. Placement, ID search, both list views, both rollback versions, details, refresh, reset and narrow-screen layout passed. |
 | Forge | Version 2.0.0 passed authenticated lint and deployed to development and production. On December 1, 2026, the development panel on Jira Cloud issue `PLAT-33510` returned 5/5 → 3/5 → 5/5. Original v1 missed both IDs from the v2 receipt. Compatible v1 recovered them and the saved result survived a reload. |
 | Judge installation link | Production sharing is enabled for Jira. The [installation link](docs/judges.md#access) opened the correct app, showed its storage permission and listed the demo site in the installer. That site already had the development app. |
-| Public YouTube URL | Pending footage from the installed Jira app and publication. The [English recording script](docs/video-script.md) targets 3 minutes 40 seconds. |
+| Demo video | The 3:01 walkthrough follows one order in the local panel and includes the documented Jira Cloud result. [Watch on YouTube](https://youtu.be/Tsw1iqDS0kY) · [Local video file](docs/media/rollback-rehearsal-demo.mp4) · [English captions](docs/media/rollback-rehearsal-demo.en.srt) |
 
 The judge guide includes the installation link and English testing instructions. [Judge guide](docs/judges.md) · [Codegeist rules](https://codegeist2026.devpost.com/rules)
